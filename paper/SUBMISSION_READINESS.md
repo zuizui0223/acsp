@@ -286,6 +286,32 @@ python paper/validate_global_adapter_supplement.py
 python -m unittest discover -s tests -p 'test_global_adapter_supplement.py' -v
 ```
 
+## Historical GBIF input / result-archive author decision (2026-12-11)
+
+The [GBIF historical-input submission decision](GBIF_HISTORICAL_INPUT_SUBMISSION_DECISION.md)
+now provides a reviewable **two-path Data Availability Statement** and explicit
+non-substitution controls for the original August 2026 Japanese 96-pair / 480-fold study.
+No source-row recovery, original GBIF DOI, archive deposit or author approval is claimed.
+
+As of the 2026-12-11 GitHub API recheck, the original identity, earlier results and
+official confirmation workflow runs **32335791948 / 32336724090 / 32337884576**
+each return no listed historical Actions artifact. This does not erase the
+whole-ZIP / member SHA checks and exact statistical replay performed on 2026-10-28,
+nor prove that no authenticated private or external copy survives. An Actions run
+URL is not a permanent dataset archive.
+
+The author must either authenticate an original retained input backup (then audit
+exact used GBIF IDs, contributing datasets and licenses before requesting a derived
+dataset DOI) **or** approve a candid inability-to-recreate-source statement,
+subject to the target journal's data policy. A later current GBIF query cannot be
+relabeled as the frozen source. Permanent result/software archiving and all author
+declarations remain separate sign-off gates. The original manuscript is unchanged.
+
+```bash
+python -m paper.validate_submission_data_decision
+python -m unittest discover -s tests -p 'test_submission_data_decision.py' -v
+```
+
 ## Remaining editorial work
 
 These tasks do not authorize new scientific tuning or reopening consumed cohorts:
