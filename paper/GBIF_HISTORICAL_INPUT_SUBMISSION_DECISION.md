@@ -74,7 +74,7 @@ A new GBIF extraction using the existing [prospective source-capture protocol](P
 ## Offline consistency check
 
 ```bash
-python paper/validate_submission_data_decision.py
+python -m paper.validate_submission_data_decision
 python -m unittest discover -s tests -p 'test_submission_data_decision.py' -v
 python paper/audit_gbif_citation_provenance.py
 python paper/validate_submission_alignment.py
