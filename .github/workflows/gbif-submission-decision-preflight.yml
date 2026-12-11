@@ -1,0 +1,35 @@
+name: GBIF original-input submission decision preflight
+
+on:
+  pull_request:
+    paths:
+      - 'paper/GBIF_HISTORICAL_INPUT_SUBMISSION_DECISION.md'
+      - 'paper/validate_submission_data_decision.py'
+      - 'paper/SUBMISSION_READINESS.md'
+      - 'tests/test_submission_data_decision.py'
+      - '.github/workflows/gbif-submission-decision-preflight.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-claim-and-author-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Recheck exact original GBIF source and upload boundaries
+        run: python paper/audit_gbif_citation_provenance.py
+      - name: Preserve 96-pair Japanese frozen manuscript alignment
+        run: python paper/validate_submission_alignment.py
+      - name: Validate publication decision without inventing source DOI
+        run: python -m paper.validate_submission_data_decision
+      - name: Run mutation tests for source and approval integrity
+        run: python -m unittest discover -s tests -p 'test_submission_data_decision.py' -v
+
+# No occurrence downloads, site locations, raw input logs, or DOI registration.
+# Passing this job MUST retain author_submission_ready=false.
