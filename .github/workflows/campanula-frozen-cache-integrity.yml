@@ -1,0 +1,35 @@
+name: Campanula frozen cache integrity (offline only)
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  committed-cache-provenance:
+    name: Campanula committed-cache audit (not DEM replay)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify original committed cache bytes and archived constants
+        run: python research/audit_campanula_frozen_cache.py
+      - name: Test failure boundaries without regenerating historical data
+        run: python -m unittest discover -s tests -p 'test_campanula_frozen_cache_integrity.py' -v
+      - name: Report scope explicitly
+        run: |
+          {
+            echo '## Campanula committed cache only'
+            echo ''
+            echo 'The three committed historical CSVs and frozen expectations have passed an offline integrity audit.'
+            echo ''
+            echo '**Full original DEM-dependent replay was NOT performed.**'
+            echo 'The historic source artifact was absent from the original run listing checked on 2026-12-11.'
+            echo 'This is development-fixture provenance, not independent validation.'
+            echo 'Do not substitute newly fetched GBIF or GSI data.'
+          } >> "$GITHUB_STEP_SUMMARY"
