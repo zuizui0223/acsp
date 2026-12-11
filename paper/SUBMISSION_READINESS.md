@@ -260,6 +260,32 @@ source files and their exact GBIF attribution **remain missing**,
 so these recovered development records cannot close the
 submission data citation gap.
 
+## Independent automatic-adapter confirmation companion (2026-12-09)
+
+The [global adapter confirmation supplement](GLOBAL_ADAPTER_CONFIRMATION_SUPPLEMENT.md)
+reports the already-frozen separate 48-taxon automatic historical-country
+experiment recognized by the authoritative product contract. It replays
+the original SHA-256-matched committed held-out output CSV, including the
+six prespecified gates, taxon bootstrap and descriptive effect heterogeneity.
+Constructibility was 44/48; retrospective evaluability was 35/44
+conditional on constructibility (35/48 of all declared taxa). Conditional
+mean lift was +0.09862179146487055, with original 95% bootstrap CI
+[0.03856393861151015, 0.16254466745854068]. All six gates passed.
+
+This is a separately scoped companion for author review, **not a
+rewritten August manuscript, new confirmation, universal global validation,
+or reversal of earlier failed transfer experiments**. Explicit target-country
+applications remain outside the tested automatic framing boundary.
+The original Japanese 96-pair / 480-fold inference, its manuscript and
+primary/transfer tables are unchanged. Neither the missing original
+August GBIF rows, historical dataset attribution, nor author-approval
+requirements have been resolved.
+
+```bash
+python paper/validate_global_adapter_supplement.py
+python -m unittest discover -s tests -p 'test_global_adapter_supplement.py' -v
+```
+
 ## Remaining editorial work
 
 These tasks do not authorize new scientific tuning or reopening consumed cohorts:
