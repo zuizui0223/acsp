@@ -1,7 +1,11 @@
 name: Campanula robust support export
 
+# This is the full historical development replay, not ordinary package CI.
+# Source run 31856717236 no longer lists its original development/DEM artifact
+# (2026-12-11 audit). Never replace it with refreshed GBIF or GSI data.
+# The separate Campanula frozen cache integrity workflow checks committed
+# source bytes on PRs; it does NOT claim this replay has passed.
 on:
-  pull_request:
   workflow_dispatch:
 
 concurrency:

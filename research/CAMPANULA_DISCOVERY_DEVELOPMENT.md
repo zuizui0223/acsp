@@ -81,6 +81,23 @@ The conclusion is not to search for another stopping rule on Campanula. The reta
 
 The workflow must reproduce the 2,367-cell / 19-of-19 freeze before exporting patches.
 
+### Historical source availability and offline cache integrity (2026-12-11)
+
+The original source run `31856717236` currently returned no listed Actions artifacts. The three committed development-cache CSVs nevertheless match the exact recorded original manifest SHA-256 and byte sizes: 281 historical GBIF rows, 97 candidate rows, and 19 inspected development detection clusters. The four source DEM TIFFs were explicitly not committed in the manifest. No substitute DEM or fresh GBIF fetch was made.
+
+The former automatic PR-level full replay is now **manual-only** (`workflow_dispatch`); its historical source run, scientific commands, thresholds, recovery assertions and export behavior are unchanged. It must not be declared successful until the original source is restored and the entire replay actually runs. The new ordinary-PR workflow **Campanula frozen cache integrity (offline only)** checks the surviving original cache and freeze metadata. Passing it does not mean the 22,784-cell universe, the 2,367-cell envelope, 134 patches or 19/19 recovery have been recomputed.
+
+```bash
+python research/audit_campanula_frozen_cache.py
+python -m unittest discover -s tests -p 'test_campanula_frozen_cache_integrity.py' -v
+# Only if the privately retained original archive is found:
+python research/audit_campanula_frozen_cache.py --original-archive /private/path/original.zip
+```
+
+The optional archive check requires the exact documented whole-ZIP SHA-256 `d05de653400abc76537aeeb3554506fbf8fd0e197f381401cb3a03e69b058ce8`. It neither extracts the archive nor claims a full replay. Retain original source bytes privately, and review restoration to the manual workflow separately. A newly downloaded GBIF/GSI cache is not the historical archive.
+
+Current full historical DEM-replay status: **SOURCE UNAVAILABLE / NOT REPLAYED**. This is a limitation of a development fixture, not a change to the independently validated Japanese 96-pair method, nor a new field test. No coordinates are published by the offline audit.
+
 ## Guardrails
 
 Inference-time support cells and patch boundaries must not use:
